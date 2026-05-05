@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Gen Strategy — ABM + Growth Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #FF0057;
+    --navy: #000086;
+    --navy-light: #0000c4;
+    --navy-dark: #00004a;
+    --red-soft: #ff005715;
+    --red-mid: #ff005730;
+    --bg: #f7f6f2;
+    --bg-card: #ffffff;
+    --text-primary: #0a0a0a;
+    --text-secondary: #4a4a5a;
+    --text-muted: #8888a0;
+    --border: #e2e1dd;
+    --border-strong: #c8c7c0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ─── HEADER ─── */
+  .hero {
+    background: var(--navy);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FF005540 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0000c440 0%, transparent 70%);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    max-width: 700px;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .hero-sub {
+    color: #a0a0c8;
+    font-size: 14px;
+    margin-top: 16px;
+    position: relative;
+    max-width: 560px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .h-stat {
+    text-align: center;
+  }
+  .h-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .h-stat-num span { color: var(--red); }
+  .h-stat-label {
+    font-size: 11px;
+    color: #6060a0;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  /* ─── NAV TABS ─── */
+  .nav-bar {
+    background: var(--navy-dark);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    padding: 0 48px;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 14px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #6060a0;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'Syne', sans-serif;
+  }
+  .nav-tab:hover { color: #a0a0d0; }
+  .nav-tab.active { color: #fff; border-bottom-color: var(--red); }
+
+  /* ─── LAYOUT ─── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ─── SECTION HEADER ─── */
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .sec-icon {
+    width: 48px; height: 48px;
+    background: var(--navy);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .sec-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; }
+  .sec-desc { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .card-sm {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .pill-red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-mid); }
+  .pill-navy { background: #00008615; color: var(--navy); border: 1px solid #00008630; }
+  .pill-green { background: #00aa6615; color: #007744; border: 1px solid #00aa6630; }
+  .pill-amber { background: #ff990015; color: #aa6600; border: 1px solid #ff990030; }
+
+  /* ─── GRID LAYOUTS ─── */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 28px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+
+  /* ─── SEGMENT CARDS ─── */
+  .seg-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .seg-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .seg-priority {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .seg-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .seg-body { padding: 20px 24px; }
+  .company-list {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+  }
+  .company-chip {
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+  }
+  .need-list { list-style: none; }
+  .need-list li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .need-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+  .need-list li:last-child { border-bottom: none; }
+
+  /* ─── STAKEHOLDER MAP ─── */
+  .stk-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stk-row:last-child { border-bottom: none; }
+  .stk-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 140px;
+  }
+  .stk-info { font-size: 13px; color: var(--text-secondary); flex: 1; }
+  .stk-msg {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text-muted);
+    border-left: 2px solid var(--red);
+    padding-left: 8px;
+    margin-top: 4px;
+  }
+
+  /* ─── FUNNEL ─── */
+  .funnel-wrap { display: flex; flex-direction: column; gap: 4px; margin-bottom: 28px; }
+  .funnel-stage {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    position: relative;
+  }
+  .f-mql { background: #000086; width: 100%; }
+  .f-sql { background: #1a1aaa; width: 78%; }
+  .f-opp { background: #3333cc; width: 55%; }
+  .f-deal { background: var(--red); width: 32%; }
+  .f-label { color: #fff; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; min-width: 60px; }
+  .f-kpi { color: rgba(255,255,255,0.7); font-size: 12px; }
+  .f-rate { color: #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; margin-left: auto; }
+
+  /* ─── KPI CARDS ─── */
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .kpi-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .kpi-value.red { color: var(--red); }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .kpi-desc { font-size: 11px; color: var(--text-secondary); margin-top: 8px; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--navy), var(--red));
+  }
+  .tl-item { position: relative; margin-bottom: 28px; }
+  .tl-dot {
+    position: absolute;
+    left: -26px; top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    background: var(--bg-card);
+  }
+  .tl-dot.active { background: var(--red); border-color: var(--red); }
+  .tl-week {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .tl-actions { list-style: none; }
+  .tl-actions li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .tl-actions li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--navy);
+    font-size: 11px;
+  }
+
+  /* ─── PLAYBOOK ─── */
+  .seq-step {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .seq-step:last-child { border-bottom: none; }
+  .seq-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .seq-day {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .seq-action { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .seq-hook {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-style: italic;
+    border-left: 2px solid var(--border-strong);
+    padding-left: 10px;
+    margin-top: 4px;
+  }
+
+  /* ─── CHANNEL MIX ─── */
+  .channel-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .channel-bar:last-child { border-bottom: none; }
+  .ch-name { font-size: 13px; font-weight: 500; min-width: 120px; }
+  .ch-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ch-fill { height: 100%; border-radius: 4px; background: var(--navy); }
+  .ch-fill.red { background: var(--red); }
+  .ch-pct { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; min-width: 36px; text-align: right; }
+
+  /* ─── MESSAGE BLOCK ─── */
+  .msg-block {
+    background: #f0f0f8;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    position: relative;
+  }
+  .msg-block::before {
+    content: '"';
+    position: absolute;
+    top: -8px; left: 16px;
+    font-size: 40px;
+    color: var(--navy);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .msg-text {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--text-primary);
+    padding-top: 8px;
+  }
+  .msg-role {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--red);
+    margin-top: 8px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  /* ─── QUICK WIN VS MIDTERM ─── */
+  .qw-item {
+    display: flex; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .qw-item:last-child { border-bottom: none; }
+  .qw-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    min-width: 80px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .qw-qw { background: #00aa6615; color: #007744; border: 1px solid #00aa6640; }
+  .qw-mt { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-mid); }
+  .qw-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .qw-detail { font-size: 12px; color: var(--text-secondary); }
+
+  /* ─── FOOTER ─── */
+  .page-footer {
+    background: var(--navy-dark);
+    text-align: center;
+    padding: 24px;
+    margin-top: 60px;
+  }
+  .page-footer p { color: #40406060; font-size: 12px; }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .hero { padding: 36px 24px 32px; }
+    .nav-bar { padding: 0 16px; }
+    .main { padding: 32px 16px; }
+    .funnel-stage { width: 100% !important; }
+    .f-sql, .f-opp, .f-deal { width: 100% !important; }
+  }
+
+  /* Animations */
+  .section.active .card,
+  .section.active .seg-card,
+  .section.active .kpi-card {
+    animation: fadeUp 0.3s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Estrategia Comercial B2B</div>
+  <h1>Lead Generation de <em>Alto Impacto</em><br>ABM + Growth Marketing</h1>
+  <p class="hero-sub">Estrategia completa para servicios de staffing especializado, deployment de redes, operación de infraestructura y data centers en mercado telco LATAM.</p>
+  <div class="hero-stats">
+    <div class="h-stat">
+      <div class="hero-tag" style="background:transparent;border:1px solid #FF005550;color:#ff4488;margin:0;padding:0">—</div>
+      <div class="h-stat-num"><span>3</span></div>
+      <div class="h-stat-label">Segmentos Prioritarios</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num"><span>80</span>%</div>
+      <div class="h-stat-label">Mix Orgánico</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num"><span>90</span></div>
+      <div class="h-stat-label">Días de Activación</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-num"><span>7</span></div>
+      <div class="h-stat-label">Playbooks por Cuenta</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <button class="nav-tab active" onclick="showSection('resumen')">01 Resumen Ejecutivo</button>
+  <button class="nav-tab" onclick="showSection('segmentos')">02 Segmentos</button>
+  <button class="nav-tab" onclick="showSection('abm')">03 Plan ABM</button>
+  <button class="nav-tab" onclick="showSection('growth')">04 Growth Plan</button>
+  <button class="nav-tab" onclick="showSection('tactics')">05 Growth Tactics</button>
+  <button class="nav-tab" onclick="showSection('playbooks')">06 Playbooks</button>
+  <button class="nav-tab" onclick="showSection('calendario')">07 Calendario 90d</button>
+  <button class="nav-tab" onclick="showSection('kpis')">08 KPIs</button>
+  <button class="nav-tab" onclick="showSection('quickwins')">09 Quick Wins</button>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 1: RESUMEN EJECUTIVO -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="resumen" class="section active">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">📋</div>
+    <div>
+      <div class="sec-title">Resumen Ejecutivo</div>
+      <div class="sec-desc">Visión estratégica, lógica de la metodología y modelo de impacto proyectado.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 Hipótesis central</div>
+    <p style="font-size:15px;line-height:1.8">En el mercado de servicios de telecomunicaciones e infraestructura de red en Colombia, los ciclos de compra son largos, los tomadores de decisión son técnicos y el <strong>diferenciador real no es el precio, sino la confianza operacional</strong>. La estrategia combina ABM para cuentas de alta facturación con Growth Marketing para generar volumen, credibilidad y pipeline consistente con presupuesto mínimo.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card-sm">
+      <div class="card-title" style="font-size:14px">🏗️ Enfoque ABM</div>
+      <p style="font-size:13px;color:var(--text-secondary)">Cuentas de alta prioridad tratadas como mercados individuales. Stakeholder mapping, propuesta de valor personalizada y secuencia de contacto por cuenta.</p>
+    </div>
+    <div class="card-sm">
+      <div class="card-title" style="font-size:14px">📈 Growth 80/20</div>
+      <p style="font-size:13px;color:var(--text-secondary)">80% orgánico: LinkedIn social selling, SEO técnico, outbound inteligente, contenido especializado. 20% paid: ads hipersegmentados, retargeting, intent data.</p>
+    </div>
+    <div class="card-sm">
+      <div class="card-title" style="font-size:14px">⚡ Thought Leadership</div>
+      <p style="font-size:13px;color:var(--text-secondary)">Posicionamiento como referentes en resiliencia de red, rollout FTTH y operación NOC. Contenido técnico que atrae y califica simultáneamente.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔑 Propuesta de Valor Maestra</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px">
+      <div style="border-left:3px solid var(--red);padding-left:14px">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px">VELOCIDAD</div>
+        <div style="font-size:13px;color:var(--text-secondary)">Ingenieros disponibles en 72h. Sin curvas de aprendizaje. Onboarding operacional inmediato.</div>
+      </div>
+      <div style="border-left:3px solid var(--navy);padding-left:14px">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px">ESPECIALIZACIÓN</div>
+        <div style="font-size:13px;color:var(--text-secondary)">Perfiles certificados en IP, FTTH, NOC, Smart Hands. No generalistas: especialistas de operación real.</div>
+      </div>
+      <div style="border-left:3px solid #5533ff;padding-left:14px">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px">DISPONIBILIDAD</div>
+        <div style="font-size:13px;color:var(--text-secondary)">Cobertura nacional 24/7. SLAs de respuesta garantizados. Escalabilidad según demanda de rollout.</div>
+      </div>
+      <div style="border-left:3px solid #009966;padding-left:14px">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px">EJECUCIÓN</div>
+        <div style="font-size:13px;color:var(--text-secondary)">Track record medible. KPIs de campo. Reportería operacional. Sin sorpresas en terreno.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Modelo de Pipeline Proyectado (12 meses)</div>
+    <div class="grid-4" style="margin-top:12px">
+      <div class="kpi-card">
+        <div class="kpi-value">24</div>
+        <div class="kpi-label">Cuentas ABM activas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value red">180</div>
+        <div class="kpi-label">MQLs proyectados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">54</div>
+        <div class="kpi-label">SQLs calificados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value red">12-18</div>
+        <div class="kpi-label">Deals cerrados</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 2: SEGMENTOS -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="segmentos" class="section">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">🎯</div>
+    <div>
+      <div class="sec-title">Estrategia por Segmento</div>
+      <div class="sec-desc">Análisis, cuentas target, necesidades clave y propuesta de valor diferenciada por vertical.</div>
+    </div>
+  </div>
+
+  <!-- SEGMENTO A -->
+  <div class="seg-card" style="margin-bottom:20px">
+    <div class="seg-header">
+      <div class="seg-priority">Segmento A — Prioridad Alta</div>
+      <div class="seg-name">Operadores Telco 🇨🇴</div>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:6px">Clientes con mayor volumen de ingenieros especializados y cobertura de rollout continuo.</div>
+    </div>
+    <div class="seg-body">
+      <div class="company-list">
+        <div class="company-chip">Claro</div>
+        <div class="company-chip">Movistar</div>
+        <div class="company-chip">Tigo</div>
+        <div class="company-chip">ETB</div>
+      </div>
+      <div class="grid-2" style="margin-top:0">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--red);margin-bottom:10px;letter-spacing:0.5px">NECESIDADES CLAVE</div>
+          <ul class="need-list">
+            <li>Ingenieros IP (CCNP, Huawei level)</li>
+            <li>Personal FTTH (splicing, planta externa)</li>
+            <li>Técnicos de campo certificados</li>
+            <li>Supervisores de rollout regional</li>
+            <li>Soporte NOC 24/7</li>
+            <li>Expansión de red (cobertura rural)</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:0.5px">MENSAJES DIFERENCIADOS</div>
+          <div class="msg-block">
+            <div class="msg-text">Reducimos su tiempo de onboarding de ingenieros de 3 semanas a 72 horas. Perfiles pre-certificados listos para operar desde el día 1.</div>
+            <div class="msg-role">Para: Director de Operaciones / CTO</div>
+          </div>
+          <div class="msg-block">
+            <div class="msg-text">Nunca perdemos un SLA de rollout por escasez de personal. Tenemos bench permanente y cobertura en 12 ciudades.</div>
+            <div class="msg-role">Para: Gerente de Expansión de Red</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--red-soft);border:1px solid var(--red-mid);border-radius:10px;padding:14px 18px;margin-top:8px">
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px">ESTRATEGIA LAND & EXPAND</div>
+        <div style="font-size:13px;color:var(--text-primary)">Entrada con <strong>staffing puntual para un proyecto de rollout</strong> → demostrar ejecución y KPIs → expandir a contrato de operación continua (NOC, mantenimiento) → convertir en outsourcing integral de operaciones de red.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENTO B -->
+  <div class="seg-card" style="margin-bottom:20px">
+    <div class="seg-header">
+      <div class="seg-priority">Segmento B — Prioridad Media-Alta</div>
+      <div class="seg-name">Vendors / Integradores de Tecnología 🌐</div>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:6px">Fabricantes y grandes integradores que requieren ejecución local para proyectos de sus clientes telco.</div>
+    </div>
+    <div class="seg-body">
+      <div class="company-list">
+        <div class="company-chip">Huawei</div>
+        <div class="company-chip">Nokia</div>
+        <div class="company-chip">Ericsson</div>
+        <div class="company-chip">ZTE</div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--red);margin-bottom:10px;letter-spacing:0.5px">NECESIDADES CLAVE</div>
+          <ul class="need-list">
+            <li>Ingenieros IP certificados en sus plataformas</li>
+            <li>Network operations para proyectos de cliente</li>
+            <li>Smart Hands en campo (instalación, comisionamiento)</li>
+            <li>Site engineers con experiencia de vendor</li>
+            <li>Cobertura geográfica amplia y rápida</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:0.5px">ÁNGULO DE ATAQUE</div>
+          <div class="msg-block">
+            <div class="msg-text">Somos su brazo extendido de ejecución en Colombia. Sus ingenieros diseñan; los nuestros ejecutan en campo con los mismos estándares de calidad.</div>
+            <div class="msg-role">Para: Project Manager / Country Manager</div>
+          </div>
+          <div class="msg-block">
+            <div class="msg-text">¿Ganaron un proyecto nuevo en Colombia? Tenemos el equipo de campo listo. Sin proceso de reclutamiento de su parte.</div>
+            <div class="msg-role">Para: Delivery / Pre-Sales</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#00008610;border:1px solid #00008625;border-radius:10px;padding:14px 18px;margin-top:8px">
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px">CO-MARKETING OPPORTUNITY</div>
+        <div style="font-size:13px">Proponer workshops técnicos conjuntos (vendor + nosotros) para clientes telco finales. Posicionamiento mutuo, generación de leads compartida y fortalecimiento de relación comercial.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENTO C -->
+  <div class="seg-card">
+    <div class="seg-header">
+      <div class="seg-priority">Segmento C — Prioridad Media</div>
+      <div class="seg-name">Data Centers & Cloud ☁️</div>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:6px">Operadores de infraestructura crítica con demanda constante de perfiles especializados en conectividad y operaciones.</div>
+    </div>
+    <div class="seg-body">
+      <div class="company-list">
+        <div class="company-chip">Equinix Colombia</div>
+        <div class="company-chip">KIO Networks</div>
+        <div class="company-chip">Ascenty Colombia</div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--red);margin-bottom:10px;letter-spacing:0.5px">NECESIDADES CLAVE</div>
+          <ul class="need-list">
+            <li>Ingenieros IP (routing BGP, MPLS)</li>
+            <li>Network operations (monitoreo, incidentes)</li>
+            <li>Smart Hands en rack (cross-connects, cableado)</li>
+            <li>Site engineers certificados en seguridad física</li>
+            <li>Cobertura 24/7 en instalaciones críticas</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:0.5px">PROPUESTA DIFERENCIADA</div>
+          <div class="msg-block">
+            <div class="msg-text">Nuestros ingenieros tienen clearance de acceso a sitios críticos y están entrenados en procedimientos de operación segura bajo normas TIER III/IV.</div>
+            <div class="msg-role">Para: Facilities Manager / Operations Director</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 3: PLAN ABM -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="abm" class="section">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">🗺️</div>
+    <div>
+      <div class="sec-title">Plan ABM Detallado</div>
+      <div class="sec-desc">Cuentas target, mapeo de stakeholders y secuencia de entrada por cuenta.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏢 Mapeo de Stakeholders por Tipo de Cliente</div>
+    <div class="stk-row">
+      <div>
+        <div class="stk-role">CTO / VP Tecnología</div>
+        <div class="stk-info">Tomador de decisión final en contratos >$50M COP. Lenguaje: riesgo operacional, SLAs, arquitectura de red, resiliencia.</div>
+        <div class="stk-msg">"¿Cómo garantizan la disponibilidad de perfiles cuando los necesito, no cuando el reclutamiento termina?"</div>
+      </div>
+    </div>
+    <div class="stk-row">
+      <div>
+        <div class="stk-role">Director de Operaciones</div>
+        <div class="stk-info">Influenciador clave. Responsable de KPIs de uptime y rollout. Lenguaje: ejecución, velocidad, certeza operacional.</div>
+        <div class="stk-msg">"Necesito alguien que llegue al sitio sin que yo tenga que hacer inducción de 2 días."</div>
+      </div>
+    </div>
+    <div class="stk-row">
+      <div>
+        <div class="stk-role">Gerente de Expansión / Rollout</div>
+        <div class="stk-info">Usuario directo del servicio. Habla de proyectos, cronogramas, cobertura geográfica y contingencias de campo.</div>
+        <div class="stk-msg">"Tengo 3 frentes de obra simultáneos en Cali, Medellín y Barranquilla. ¿Pueden cubrir los tres?"</div>
+      </div>
+    </div>
+    <div class="stk-row">
+      <div>
+        <div class="stk-role">Procurement / Compras</div>
+        <div class="stk-info">Evalúa precio, términos contractuales y homologación de proveedores. Lenguaje: TCO, riesgo de proveedor, cumplimiento.</div>
+        <div class="stk-msg">"Necesito que estén homologados y que el contrato tenga penalidades claras por incumplimiento."</div>
+      </div>
+    </div>
+    <div class="stk-row">
+      <div>
+        <div class="stk-role">Gerente RRHH Técnico</div>
+        <div class="stk-info">Puerta de entrada en staffing. Valora calidad de perfiles, certificaciones y cumplimiento laboral.</div>
+        <div class="stk-msg">"¿Los perfiles tienen las certificaciones al día y contratos claros? No quiero problemas laborales."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🎯 Tier 1 — Cuentas Anchor (Top 6)</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Esfuerzo máximo. Contacto 1:1 personalizado. Plan de cuenta dedicado.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+          <span style="font-size:14px;font-weight:500">Claro Colombia</span>
+          <span class="pill pill-red">Alta facturación</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+          <span style="font-size:14px;font-weight:500">Tigo Colombia</span>
+          <span class="pill pill-red">Rollout activo</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+          <span style="font-size:14px;font-weight:500">Huawei Colombia</span>
+          <span class="pill pill-navy">Co-marketing</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+          <span style="font-size:14px;font-weight:500">Ericsson Colombia</span>
+          <span class="pill pill-navy">Entry point</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+          <span style="font-size:14px;font-weight:500">Equinix Colombia</span>
+          <span class="pill pill-green">Contrato recurrente</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+          <span style="font-size:14px;font-weight:500">Movistar Colombia</span>
+          <span class="pill pill-amber">FTTH expansion</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 Tier 2 — Cuentas de Desarrollo (18)</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Secuencias semi-personalizadas. Nurturing por contenido técnico + outreach mensual.</p>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pill pill-navy">ETB</span>
+          <span class="pill pill-navy">Nokia</span>
+          <span class="pill pill-navy">ZTE Colombia</span>
+          <span class="pill pill-navy">KIO Networks</span>
+          <span class="pill pill-navy">Ascenty</span>
+          <span class="pill pill-navy">Claro Business</span>
+          <span class="pill pill-navy">WOM Colombia</span>
+          <span class="pill pill-navy">Telefónica Tech</span>
+          <span class="pill pill-navy">InterNexa</span>
+          <span class="pill pill-navy">EPM TIC</span>
+          <span class="pill pill-navy">IFX Networks</span>
+          <span class="pill pill-navy">Colombia Telecomunicaciones</span>
+        </div>
+      </div>
+      <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:14px">
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:8px;color:var(--red)">ACCIONES TIER 2</div>
+        <ul style="list-style:none">
+          <li style="font-size:13px;color:var(--text-secondary);padding:3px 0">→ LinkedIn engagement mensual (comentar posts técnicos)</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding:3px 0">→ Envío de contenido técnico relevante (whitepaper, benchmark)</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding:3px 0">→ Invitación a webinars técnicos</li>
+          <li style="font-size:13px;color:var(--text-secondary);padding:3px 0">→ Email touch trimestral personalizado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 4: GROWTH -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="growth" class="section">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">📈</div>
+    <div>
+      <div class="sec-title">Plan Growth — 80% Orgánico / 20% Paid</div>
+      <div class="sec-desc">Canales, tácticas, arquitectura de contenido y distribución del presupuesto.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🌱 Canales Orgánicos (80%)</div>
+      <div class="channel-bar">
+        <div class="ch-name">LinkedIn SSI</div>
+        <div class="ch-track"><div class="ch-fill" style="width:85%"></div></div>
+        <div class="ch-pct">35%</div>
+      </div>
+      <div class="channel-bar">
+        <div class="ch-name">Contenido Técnico</div>
+        <div class="ch-track"><div class="ch-fill" style="width:55%"></div></div>
+        <div class="ch-pct">20%</div>
+      </div>
+      <div class="channel-bar">
+        <div class="ch-name">SEO / Blog Técnico</div>
+        <div class="ch-track"><div class="ch-fill" style="width:40%"></div></div>
+        <div class="ch-pct">15%</div>
+      </div>
+      <div class="channel-bar">
+        <div class="ch-name">Outbound Inteligente</div>
+        <div class="ch-track"><div class="ch-fill" style="width:30%"></div></div>
+        <div class="ch-pct">10%</div>
+      </div>
+      <div class="channel-bar">
+        <div class="ch-name">Eventos / Webinars</div>
+        <div class="ch-track"><div class="ch-fill" style="width:25%"></div></div>
+        <div class="ch-pct">10%</div>
+      </div>
+      <div class="channel-bar">
+        <div class="ch-name">Referidos / Network</div>
+        <div class="ch-track"><div class="ch-fill" style="width:15%"></div></div>
+        <div class="ch-pct">10%</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">💰 Canales Pagados (20%)</div>
+      <div class="channel-bar">
+        <div class="ch-name">LinkedIn Ads</div>
+        <div class="ch-track"><div class="ch-fill red" style="width:80%"></div></div>
+        <div class="ch-pct">50%</div>
+      </div>
+      <div class="channel-bar">
+        <div class="ch-name">Retargeting</div>
+        <div class="ch-track"><div class="ch-fill red" style="width:48%"></div></div>
+        <div class="ch-pct">30%</div>
+      </div>
+      <div class="channel-bar">
+        <div class="ch-name">Intent Data (Bombora)</div>
+        <div class="ch-track"><div class="ch-fill red" style="width:32%"></div></div>
+        <div class="ch-pct">20%</div>
+      </div>
+      <div style="background:var(--red-soft);border-radius:8px;padding:12px;margin-top:16px;border:1px solid var(--red-mid)">
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px">SEGMENTACIÓN LINKEDIN ADS</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Título: CTO, Director de Operaciones, Gerente de Red · Empresa: Claro, Tigo, Movistar, Huawei, Nokia, Ericsson, ETB · Industria: Telecomunicaciones, IT & Services · Colombia + rematch a visitantes del sitio.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏛️ Pilares de Contenido</div>
+    <div class="grid-3" style="margin-top:8px">
+      <div style="border:1px solid var(--border);border-radius:10px;padding:16px;border-top:3px solid var(--red)">
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px">🔧 Operación de Red</div>
+        <ul style="list-style:none;font-size:12px;color:var(--text-secondary)">
+          <li style="padding:3px 0">→ Best practices en NOC 24/7</li>
+          <li style="padding:3px 0">→ Gestión de incidentes en FTTH</li>
+          <li style="padding:3px 0">→ Automatización en network ops</li>
+          <li style="padding:3px 0">→ Benchmarks de uptime telco</li>
+        </ul>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:10px;padding:16px;border-top:3px solid var(--navy)">
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px">📡 Expansión y Rollout</div>
+        <ul style="list-style:none;font-size:12px;color:var(--text-secondary)">
+          <li style="padding:3px 0">→ Retos del rollout FTTH en Colombia</li>
+          <li style="padding:3px 0">→ Gestión de equipos de campo</li>
+          <li style="padding:3px 0">→ KPIs de expansión de red</li>
+          <li style="padding:3px 0">→ Cobertura rural: lecciones aprendidas</li>
+        </ul>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:10px;padding:16px;border-top:3px solid #5533ff">
+        <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px">🏗️ Talento Técnico</div>
+        <ul style="list-style:none;font-size:12px;color:var(--text-secondary)">
+          <li style="padding:3px 0">→ Escasez de ingenieros IP en LATAM</li>
+          <li style="padding:3px 0">→ Certificaciones críticas para telco</li>
+          <li style="padding:3px 0">→ Staffing vs. outsourcing: análisis TCO</li>
+          <li style="padding:3px 0">→ Perfiles que el mercado no encuentra</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📅 Cadencia de Contenido Semanal</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px">
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:10px">
+        <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px">LUNES</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Post técnico LinkedIn (insight operacional)</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:10px">
+        <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px">MARTES</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Outreach personalizado (5-10 contactos)</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:10px">
+        <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px">MIÉRCOLES</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Newsletter técnico (bi-semanal)</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:10px">
+        <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px">JUEVES</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Follow-up ABM + revisión de pipeline</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:10px">
+        <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px">VIERNES</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Engagement (comentar posts del sector)</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 5: GROWTH TACTICS -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="tactics" class="section">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">🚀</div>
+    <div>
+      <div class="sec-title">Growth Tactics — Tácticas Específicas</div>
+      <div class="sec-desc">Manual de ejecución canal por canal. Sin generalidades: acciones concretas, frecuencia, ejemplos y métricas de éxito.</div>
+    </div>
+  </div>
+
+  <!-- SUB-NAV TÁCTICAS -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px" id="tactic-nav">
+    <button class="tact-btn active" onclick="showTactic('t-linkedin')">LinkedIn SSI</button>
+    <button class="tact-btn" onclick="showTactic('t-outbound')">Outbound Inteligente</button>
+    <button class="tact-btn" onclick="showTactic('t-content')">Contenido Técnico</button>
+    <button class="tact-btn" onclick="showTactic('t-seo')">SEO / Blog</button>
+    <button class="tact-btn" onclick="showTactic('t-eventos')">Eventos & Webinars</button>
+    <button class="tact-btn" onclick="showTactic('t-referidos')">Referidos & Alianzas</button>
+    <button class="tact-btn" onclick="showTactic('t-paid')">Paid Media</button>
+    <button class="tact-btn" onclick="showTactic('t-email')">Email Marketing</button>
+  </div>
+
+  <style>
+    .tact-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tact-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .tact-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tactic-panel { display: none; }
+    .tactic-panel.active { display: block; }
+    .tactic-row {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tactic-row:last-child { border-bottom: none; }
+    .tactic-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+      background: var(--bg);
+    }
+    .tactic-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .tactic-detail { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    .tactic-example {
+      font-size: 12px;
+      background: var(--bg);
+      border-left: 3px solid var(--red);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 8px;
+      color: var(--text-primary);
+    }
+    .tactic-kpi {
+      display: inline-block;
+      background: #00008610;
+      color: var(--navy);
+      border: 1px solid #00008625;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'Syne', sans-serif;
+      padding: 3px 8px;
+      margin-top: 6px;
+    }
+    .freq-badge {
+      display: inline-block;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-mid);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      padding: 2px 7px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .tool-chip {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: 11px;
+      padding: 2px 8px;
+      margin: 2px;
+      color: var(--text-secondary);
+    }
+  </style>
+
+  <!-- ── LINKEDIN SSI ── -->
+  <div id="t-linkedin" class="tactic-panel active">
+    <div class="card">
+      <div class="card-title">🔵 LinkedIn Social Selling — Tácticas Específicas</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">LinkedIn es el canal #1 para B2B telco en Colombia. El SSI (Social Selling Index) >70 duplica las tasas de respuesta. Estas son las tácticas semana a semana:</p>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">✍️</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Posteo técnico semanal en formato "insight + historia"</div>
+            <div class="freq-badge">3x/semana</div>
+          </div>
+          <div class="tactic-detail">No publicar contenido corporativo genérico. El formato que funciona: <strong>problema real del sector → dato o estadística → lección aprendida</strong>. El algoritmo de LinkedIn premia tiempo en pantalla, no likes. Primeras 3 líneas son críticas (hook antes del "ver más").</div>
+          <div class="tactic-example">
+            📌 Ejemplo real: "Semana pasada perdimos un frente de obra en Cali porque el ingeniero FTTH que íbamos a asignar renunció 48h antes. No fue falla de reclutamiento. Fue falla de bench. Así construimos nuestro banco de perfiles activables en &lt;72h: [3 puntos]. ¿Cómo lo maneja tu equipo?"
+          </div>
+          <div style="margin-top:8px">
+            <span class="tactic-kpi">Meta: >3,000 impresiones/post</span>
+            <span class="tactic-kpi">Objetivo: 1 lead inbound/semana</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">💬</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Comentar estratégicamente en posts de cuentas target</div>
+            <div class="freq-badge">diario</div>
+          </div>
+          <div class="tactic-detail">No escribir "excelente post". Agregar insight genuino de 2-3 líneas que demuestre conocimiento técnico. El objetivo es aparecer en el radar del contacto ANTES del primer DM. Crear lista de 30 personas a seguir activamente por semana.</div>
+          <div class="tactic-example">
+            📌 Acción concreta: Si el CTO de Tigo publica sobre retos de expansión 5G, comentar con dato específico: "En el rollout de Medellín el cuello de botella principal suele ser el permiso de antenas, no el equipamiento. ¿Están viendo el mismo problema?"
+          </div>
+          <span class="tactic-kpi">Meta: 5-8 comentarios/día en cuentas Tier 1 y 2</span>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">🤝</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Conexiones estratégicas con nota personalizada</div>
+            <div class="freq-badge">20/semana</div>
+          </div>
+          <div class="tactic-detail">Nunca enviar solicitud sin nota. La nota hace referencia a algo específico: un post que publicaron, un evento al que asistieron, un proyecto público de su empresa. Máximo 300 caracteres. No mencionar servicios.</div>
+          <div class="tactic-example">
+            📌 Plantilla: "[Nombre], vi tu presentación en el congreso de telcos de Andina. El punto sobre densificación urbana en Cali me resonó — es exactamente lo que estamos viendo en proyectos actuales. ¿Conectamos?"
+          </div>
+          <span class="tactic-kpi">Meta: tasa aceptación >35%</span>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">📊</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Carruseles técnicos de alto engagement</div>
+            <div class="freq-badge">2x/mes</div>
+          </div>
+          <div class="tactic-detail">Formato PDF de 8-12 slides subido directamente a LinkedIn (no link externo). Temas: benchmarks de operación, errores comunes en rollout, comparativas técnicas. Los carruseles generan 3x más alcance que posts de texto.</div>
+          <div class="tactic-example">
+            📌 Ideas probadas: "7 señales de que su NOC necesita refuerzo urgente", "Ingenieros FTTH vs IP: diferencias críticas para su proyecto", "Checklist de 15 puntos para evaluar un proveedor de staffing telco"
+          </div>
+          <div style="margin-top:8px">
+            <span class="tool-chip">Canva Pro</span>
+            <span class="tool-chip">Figma</span>
+            <span class="tactic-kpi">Meta: >5,000 impresiones/carrusel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">🎥</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Video corto "desde el campo" (30-60 segundos)</div>
+            <div class="freq-badge">1x/semana</div>
+          </div>
+          <div class="tactic-detail">Videos auténticos grabados por ingenieros en sitio, mostrando una intervención técnica real, un antes/después de un despliegue, o una explicación breve de un problema de red. Sin producción costosa. La autenticidad vende más que el pulido.</div>
+          <div class="tactic-example">
+            📌 Ejemplo: Ingeniero en rack de data center explicando en 45 segundos cómo resolvieron un incidente de cross-connect sin tiempo de ventana de mantenimiento.
+          </div>
+          <span class="tactic-kpi">Meta: >500 views/video en primeras 24h</span>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">📡</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">LinkedIn Newsletter técnico mensual</div>
+            <div class="freq-badge">mensual</div>
+          </div>
+          <div class="tactic-detail">La newsletter de LinkedIn tiene tasa de apertura del 40-50% (vs 20% del email). Crear newsletter con nombre propio: "Infraestructura Telco Colombia". Contenido: 1 análisis técnico + 1 noticia del sector comentada + 1 recurso descargable.</div>
+          <div class="tactic-example">
+            📌 Nombre sugerido: "Red & Operaciones" — newsletter para profesionales de infraestructura telco en Colombia
+          </div>
+          <div style="margin-top:8px">
+            <span class="tactic-kpi">Meta: 500 suscriptores en 90 días</span>
+            <span class="tactic-kpi">Open rate >40%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── OUTBOUND INTELIGENTE ── -->
+  <div id="t-outbound" class="tactic-panel">
+    <div class="card">
+      <div class="card-title">📤 Outbound Inteligente — No Spam, Sí Relevancia</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">El outbound moderno no es volumen, es precisión. 10 mensajes hiperpersonalizados superan a 200 templates genéricos. El principio: llegar en el momento correcto, con el contexto correcto, al stakeholder correcto.</p>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">🔍</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Trigger-based outreach — contactar cuando hay señal de compra</div>
+            <div class="freq-badge">continuo</div>
+          </div>
+          <div class="tactic-detail">Monitorear señales de intención: licitaciones publicadas por telcos, ofertas de empleo de ingenieros (indica demanda interna que no pueden cubrir), expansión de cobertura anunciada en prensa, cambio de CTO o Director de Operaciones.</div>
+          <div class="tactic-example">
+            📌 Trigger: Tigo publica oferta de 10 ingenieros FTTH en Bogotá → señal de proyecto de expansión → outreach inmediato: "Vi que están buscando perfiles FTTH para Bogotá. En lugar de un proceso de 8 semanas, podemos tener 10 ingenieros operando en 72h. ¿Vale 15 minutos esta semana?"
+          </div>
+          <div style="margin-top:8px">
+            <span class="tool-chip">Google Alerts</span>
+            <span class="tool-chip">LinkedIn Jobs API</span>
+            <span class="tool-chip">SECOP Colombia</span>
+            <span class="tactic-kpi">Meta: tasa de respuesta >20%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">🎯</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Cold email hiperpersonalizado (5-touch sequence)</div>
+            <div class="freq-badge">por cuenta</div>
+          </div>
+          <div class="tactic-detail">Secuencia de 5 emails en 21 días. Email 1: relevancia (sin venta). Email 2: caso de éxito similar. Email 3: insight técnico gratuito. Email 4: propuesta de reunión concreta. Email 5: break-up con recurso final. Personalización mínima: empresa, cargo, proyecto o reto específico.</div>
+          <div class="tactic-example">
+            📌 Asunto Email 1: "Dato sobre ingenieros IP en [su empresa]" — Cuerpo: 3 líneas máximo con referencia a un proyecto conocido de la empresa. Cero pitch.
+          </div>
+          <div style="margin-top:8px">
+            <span class="tool-chip">Instantly.ai</span>
+            <span class="tool-chip">Lemlist</span>
+            <span class="tool-chip">Apollo.io</span>
+            <span class="tactic-kpi">Open rate >45% · Respuesta >15%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">📞</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Llamada de valor (no llamada de ventas)</div>
+            <div class="freq-badge">post-email</div>
+          </div>
+          <div class="tactic-detail">La llamada viene después de email + LinkedIn touch, nunca en frío puro. El script no empieza con "soy de X empresa y ofrezco Y". Empieza con una pregunta de diagnóstico: "Vi que están en proceso de expansión en el Eje Cafetero — ¿cuál es el mayor cuello de botella de personal que están enfrentando?"</div>
+          <div class="tactic-example">
+            📌 Script de apertura: "Buenos días [Nombre], le llamo porque seguimos su proyecto de expansión FTTH en [ciudad]. Antes de presentarles nada, ¿me permite hacerle dos preguntas técnicas sobre su operación actual?"
+          </div>
+          <span class="tactic-kpi">Meta: 1 reunión por cada 8 llamadas</span>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">🔗</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Warm outreach vía conexión en común</div>
+            <div class="freq-badge">continuo</div>
+          </div>
+          <div class="tactic-detail">Identificar en LinkedIn contactos compartidos con cuentas target. Pedir introducción directa o mencionar la conexión en el primer mensaje. El warm intro multiplica por 5 la tasa de respuesta vs cold outreach.</div>
+          <div class="tactic-example">
+            📌 Mensaje: "[Nombre], Juan García de Ericsson me sugirió contactarte. Trabajan en proyectos similares y creyó que lo que hacemos puede ser relevante para tu equipo de campo. ¿15 minutos esta semana?"
+          </div>
+          <span class="tactic-kpi">Conversión >40% cuando hay conexión en común</span>
+        </div>
+      </div>
+
+      <div class="tactic-row">
+        <div class="tactic-icon">📋</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div class="tactic-label">Monitoreo de licitaciones SECOP y portales telco</div>
+            <div class="freq-badge">semanal</div>
+          </div>
+          <div class="tactic-detail">SECOP II publica contratos de telcos del Estado, UNE, ETB, ENTEL. Revisión semanal de licitaciones de servicios técnicos, mantenimiento de red y expansión. Presentarse como proveedor habilitado antes de que abran la licitación.</div>
+          <div class="tactic-example">
+            📌 Acción: Alertas automáticas en SECOP II con palabras clave: "fibra óptica", "ingenieros telecomunicaciones", "operación red", "NOC", "mantenimiento FTTH"
+          </div>
+          <div style="margin-top:8px">
+            <span class="tool-chip">SECOP II</span>
+            <span class="tool-chip">Colombia Compra Eficiente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONTENIDO TÉCNICO ── -->
+  <div id="t-content" class="tactic-panel">
+    <div class="card">
+      <div class="card-title">✍️ Contenido Técnico — Arquitectura y Formatos</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">El contenido técnico de calidad es el mejor vendedor pasivo. Atrae, califica y genera confianza 24/7 sin esfuerzo adicional. La clave: que sea tan bueno que los ingenieros lo compartan con sus jefes.</p>
+
+      <div class="grid-2" style="margin-bottom:0">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px;letter-spacing:0.5px">FORMATOS DE ALTO IMPACTO</div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon" style="width:28px;height:28px;font-size:13px">📄</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Whitepaper técnico (8-15 páginas)</div>
+              <div class="tactic-detail" style="font-size:12px">Investigación original con datos propios del sector. Tema: "Estado del mercado de ingenieros telco Colombia 2025". Lead magnet premium para captura de emails.</div>
+            </div>
+          </div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon" style="width:28px;height:28px;font-size:13px">📊</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Benchmark report trimestral</div>
+              <div class="tactic-detail" style="font-size:12px">Datos anónimos de proyectos propios: tiempo promedio de activación de perfiles, uptime alcanzado, comparativa staffing vs directo. Posiciona como referente del sector.</div>
+            </div>
+          </div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon" style="width:28px;height:28px;font-size:13px">📋</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Caso de éxito (case study)</div>
+              <div class="tactic-detail" style="font-size:12px">Estructura: Problema → Solución → Resultados medibles. 2-3 páginas con datos reales. Cada case study debe tener una estadística central memorable (ej: "reducimos el tiempo de onboarding de 21 a 3 días").</div>
+            </div>
+          </div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon" style="width:28px;height:28px;font-size:13px">✅</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Checklist descargable</div>
+              <div class="tactic-detail" style="font-size:12px">"15 preguntas para evaluar a su proveedor de staffing técnico", "Checklist de comisionamiento de nodo FTTH". Fácil de compartir, fácil de consumir, altamente viral entre ingenieros.</div>
+            </div>
+          </div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon" style="width:28px;height:28px;font-size:13px">🎙️</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Podcast técnico corto (10-15 min)</div>
+              <div class="tactic-detail" style="font-size:12px">Entrevistas a directores técnicos, ingenieros sénior, expertos de vendor. Distribuir en Spotify + LinkedIn. El entrevistado comparte el episodio con su red = visibilidad gratuita en cuentas target.</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;letter-spacing:0.5px">CALENDARIO EDITORIAL — Q1</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid var(--red)">
+              <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red)">MES 1</div>
+              <div style="font-size:13px;font-weight:500;margin:4px 0">Whitepaper: "Ingeniería telco Colombia 2025"</div>
+              <div style="font-size:12px;color:var(--text-secondary)">Lead magnet central. Landing page + LinkedIn Ads. Objetivo: 200 descargas = 200 contactos calificados.</div>
+            </div>
+            <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid var(--navy)">
+              <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--navy)">MES 2</div>
+              <div style="font-size:13px;font-weight:500;margin:4px 0">3 Case Studies publicados</div>
+              <div style="font-size:12px;color:var(--text-secondary)">Un caso por segmento (Telco, Vendor, DC). Formato PDF + post en LinkedIn. Cierre de ventas: usar en propuestas activas.</div>
+            </div>
+            <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid #5533ff">
+              <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#5533ff">MES 3</div>
+              <div style="font-size:13px;font-weight:500;margin:4px 0">Benchmark: TCO Staffing vs Directo</div>
+              <div style="font-size:12px;color:var(--text-secondary)">Reporte cuantitativo que demuestra ROI. Trigger para conversaciones con Procurement. PR en medios telco.</div>
+            </div>
+            <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid #009966">
+              <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#009966">CONTINUO</div>
+              <div style="font-size:13px;font-weight:500;margin:4px 0">Blog: 2 artículos/mes + 3 posts LinkedIn/semana</div>
+              <div style="font-size:12px;color:var(--text-secondary)">SEO de largo plazo + engagement constante en red. Base de credibilidad que amplifica todos los demás canales.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SEO / BLOG ── -->
+  <div id="t-seo" class="tactic-panel">
+    <div class="card">
+      <div class="card-title">🔎 SEO Técnico + Blog — Posicionamiento Orgánico</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">El SEO en B2B telco es de nicho: el volumen es bajo pero la intención de compra es muy alta. Quien busca "staffing ingenieros FTTH Colombia" está a días de necesitar el servicio.</p>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card-sm">
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px">KEYWORDS PRIORITARIAS</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:6px">
+              <span style="font-size:12px;font-weight:500">staffing ingenieros telecomunicaciones Colombia</span>
+              <span class="pill pill-green" style="font-size:10px">Alta intención</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:6px">
+              <span style="font-size:12px;font-weight:500">outsourcing NOC Colombia</span>
+              <span class="pill pill-green" style="font-size:10px">Alta intención</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:6px">
+              <span style="font-size:12px;font-weight:500">smart hands data center Bogotá</span>
+              <span class="pill pill-green" style="font-size:10px">Alta intención</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:6px">
+              <span style="font-size:12px;font-weight:500">ingenieros FTTH rollout Colombia</span>
+              <span class="pill pill-amber" style="font-size:10px">Media</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:6px">
+              <span style="font-size:12px;font-weight:500">proveedores staffing técnico telco</span>
+              <span class="pill pill-amber" style="font-size:10px">Media</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:6px">
+              <span style="font-size:12px;font-weight:500">tercerización ingenieros de red Colombia</span>
+              <span class="pill pill-amber" style="font-size:10px">Media</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:6px">
+              <span style="font-size:12px;font-weight:500">qué es un técnico NOC telecomunicaciones</span>
+              <span class="pill pill-navy" style="font-size:10px">Informacional</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-sm">
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">PLAN DE ARTÍCULOS (12 meses)</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="padding:8px;background:var(--bg);border-radius:6px">
+              <div style="font-size:12px;font-weight:500;margin-bottom:2px">"¿Staffing o contratación directa? TCO real para telcos en Colombia"</div>
+              <div style="font-size:11px;color:var(--text-muted)">Pilar — Decisores financieros</div>
+            </div>
+            <div style="padding:8px;background:var(--bg);border-radius:6px">
+              <div style="font-size:12px;font-weight:500;margin-bottom:2px">"Guía completa para contratar ingenieros FTTH en Colombia 2025"</div>
+              <div style="font-size:11px;color:var(--text-muted)">Pilar — Directores de expansión</div>
+            </div>
+            <div style="padding:8px;background:var(--bg);border-radius:6px">
+              <div style="font-size:12px;font-weight:500;margin-bottom:2px">"NOC as a Service vs NOC propio: análisis para operadores telco"</div>
+              <div style="font-size:11px;color:var(--text-muted)">Pilar — CTOs y directores técnicos</div>
+            </div>
+            <div style="padding:8px;background:var(--bg);border-radius:6px">
+              <div style="font-size:12px;font-weight:500;margin-bottom:2px">"Smart Hands en data centers: qué cubren y cuándo los necesitan"</div>
+              <div style="font-size:11px;color:var(--text-muted)">Pilar — Facilities managers DC</div>
+            </div>
+            <div style="padding:8px;background:var(--bg);border-radius:6px">
+              <div style="font-size:12px;font-weight:500;margin-bottom:2px">"Los 5 errores más costosos en rollout FTTH en Colombia"</div>
+              <div style="font-size:11px;color:var(--text-muted)">Top of funnel — Viralizable</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-sm" style="background:var(--bg)">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:10px">⚙️ SEO On-Page — Requisitos técnicos para cada artículo</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;font-size:12px;color:var(--text-secondary)">
+          <div>→ Keyword en H1, H2 y primeras 100 palabras</div>
+          <div>→ Meta description con keyword + CTA</div>
+          <div>→ Schema FAQ para aparecer en featured snippets</div>
+          <div>→ Links internos a servicios y casos de éxito</div>
+          <div>→ CTA con recurso descargable al 50% del artículo</div>
+          <div>→ Velocidad de carga &lt;2.5s (Core Web Vitals)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EVENTOS & WEBINARS ── -->
+  <div id="t-eventos" class="tactic-panel">
+    <div class="card">
+      <div class="card-title">🎤 Eventos & Webinars — Pipeline en Vivo</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">Los eventos generan el pipeline más calificado porque los asistentes ya tienen interés real. Un webinar bien ejecutado convierte el 10-15% de asistentes en reuniones comerciales.</p>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px">WEBINAR SERIES — PLAN TRIMESTRAL</div>
+
+          <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
+            <div style="background:var(--navy);padding:12px 16px">
+              <div style="color:#fff;font-family:'Syne',sans-serif;font-size:12px;font-weight:700">WEBINAR #1 — MES 2</div>
+              <div style="color:#a0a0c8;font-size:12px;margin-top:2px">"Operación NOC 24/7 en telcos LATAM: lo que nadie dice"</div>
+            </div>
+            <div style="padding:14px 16px">
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px"><strong>Speaker:</strong> Director de NOC interno + experto externo<br><strong>Duración:</strong> 45 min + 15 Q&A<br><strong>Objetivo asistentes:</strong> 80-120</div>
+              <div style="font-size:12px;color:var(--text-secondary)">Post-webinar: email de follow-up a todos los asistentes a las 2h con grabación + recurso descargable. Llamada comercial a los que permanecieron >30 min.</div>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:12px">
+            <div style="background:var(--navy);padding:12px 16px">
+              <div style="color:#fff;font-family:'Syne',sans-serif;font-size:12px;font-weight:700">WEBINAR #2 — MES 3</div>
+              <div style="color:#a0a0c8;font-size:12px;margin-top:2px">"TCO real: staffing técnico vs contratación directa para rollout"</div>
+            </div>
+            <div style="padding:14px 16px">
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px"><strong>Speaker:</strong> CFO de empresa cliente (testimonio real) + panel técnico<br><strong>Duración:</strong> 60 min<br><strong>CTA:</strong> Solicitar análisis TCO personalizado gratuito</div>
+              <div style="font-size:12px;color:var(--text-secondary)">El CTA de análisis TCO personalizado convierte directamente en reunión comercial sin fricción.</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">EVENTOS PRESENCIALES PRIVADOS</div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon">🍽️</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Desayuno ejecutivo (8-12 personas)</div>
+              <div class="tactic-detail" style="font-size:12px">Invitar CTOs y directores de operaciones de cuentas Tier 1. Tema: "El futuro de la infraestructura telco en Colombia 2025-2030". Formato: presentación breve + conversación abierta. Sin pitch de ventas.</div>
+              <div class="tactic-example" style="font-size:11px">Lugar: Hotel boutique o espacio privado en Bogotá. Costo estimado: $2-3M COP. ROI: 1 deal = 50x inversión.</div>
+            </div>
+          </div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon">🔧</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Workshop técnico con vendor (co-marketing)</div>
+              <div class="tactic-detail" style="font-size:12px">Taller de medio día con Huawei o Nokia como co-organizador. Tema técnico puro (configuración de nodos, troubleshooting). Nos posiciona como brazo de ejecución del vendor ante sus clientes telco.</div>
+              <div class="tactic-example" style="font-size:11px">Beneficio dual: vendor gana visibilidad + nosotros accedemos a clientes del vendor que ya tienen relación de confianza.</div>
+            </div>
+          </div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon">🏆</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Participación en eventos del sector</div>
+              <div class="tactic-detail" style="font-size:12px">ANDICOM (Cartagena), Campus Party Cali, Congreso Colombiano de Telecomunicaciones. Objetivo: networking, no stand. Asistir con 2 personas, hacer 20 conexiones calificadas, invitar a webinar próximo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--red-soft);border:1px solid var(--red-mid);border-radius:10px;padding:16px">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:10px">📋 Checklist post-evento (dentro de 48h)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;font-size:12px;color:var(--text-primary)">
+          <div>✓ Email de agradecimiento personalizado a cada asistente</div>
+          <div>✓ Conectar en LinkedIn con todos los contactos nuevos</div>
+          <div>✓ Enviar grabación + material del evento</div>
+          <div>✓ Clasificar contactos: caliente / tibio / frío en CRM</div>
+          <div>✓ Agendar follow-up en 7 días con contactos calientes</div>
+          <div>✓ Publicar resumen del evento en LinkedIn</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── REFERIDOS ── -->
+  <div id="t-referidos" class="tactic-panel">
+    <div class="card">
+      <div class="card-title">🤝 Referidos, Alianzas y Network — El Canal más Rentable</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">Los leads por referido tienen una tasa de cierre 4x mayor que el outbound. En un mercado B2B técnico como el telco colombiano, la reputación y las relaciones valen más que cualquier campaña.</p>
+
+      <div class="grid-2" style="margin-bottom:0">
+        <div>
+          <div class="tactic-row" style="padding:12px 0;border-bottom:1px solid var(--border)">
+            <div class="tactic-icon">🌟</div>
+            <div>
+              <div class="tactic-label">Programa formal de referidos para clientes actuales</div>
+              <div class="tactic-detail" style="font-size:12px">Email trimestral a los 10 mejores clientes pidiendo explícitamente 1-2 contactos del sector. Ofrecer beneficio claro: mes adicional sin costo, descuento en próxima factura, o simplemente gratitud formal en carta firmada por el CEO. El pedir explícito duplica los referidos vs esperar que lleguen solos.</div>
+              <div class="tactic-example" style="font-size:11px">📌 Asunto del email: "Un favor que nos toma 5 minutos y le trae valor a su red"</div>
+            </div>
+          </div>
+          <div class="tactic-row" style="padding:12px 0;border-bottom:1px solid var(--border)">
+            <div class="tactic-icon">🏗️</div>
+            <div>
+              <div class="tactic-label">Alianza formal con vendor como delivery partner</div>
+              <div class="tactic-detail" style="font-size:12px">Formalizar acuerdo de partner con Huawei, Nokia o Ericsson Colombia. Aparecer en su listado de proveedores locales certificados. Cuando ganan un proyecto en Colombia y necesitan ejecución, nos llaman. Requiere: certificaciones técnicas del equipo y presentación formal a su gerencia local.</div>
+            </div>
+          </div>
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon">🔄</div>
+            <div>
+              <div class="tactic-label">Red de ingenieros freelance como fuente de leads</div>
+              <div class="tactic-detail" style="font-size:12px">Los ingenieros independientes que trabajan en proyectos telco conocen las necesidades de sus clientes antes que nadie. Crear red de 20-30 ingenieros freelance que refieren proyectos a cambio de comisión de introducción. Ellos hacen el trabajo, nosotros cerramos el contrato.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="tactic-row" style="padding:12px 0;border-bottom:1px solid var(--border)">
+            <div class="tactic-icon">🎓</div>
+            <div>
+              <div class="tactic-label">Red de egresados de programas técnicos (SENA, universidades)</div>
+              <div class="tactic-detail" style="font-size:12px">Establecer relación con coordinadores de programas de telecomunicaciones. Ofrecer charlas de industria gratuitas a cambio de visibilidad de marca. Los mejores estudiantes se convierten en candidatos; sus docentes conocen a los directores de las empresas.</div>
+            </div>
+          </div>
+          <div class="tactic-row" style="padding:12px 0;border-bottom:1px solid var(--border)">
+            <div class="tactic-icon">🤜</div>
+            <div>
+              <div class="tactic-label">Alianzas no competitivas con firmas complementarias</div>
+              <div class="tactic-detail" style="font-size:12px">Firmas de consultoría de TI, empresas de cableado estructurado, proveedores de equipos activos. Ellos llegan a proyectos donde se necesita el personal técnico que ofrecemos. Cross-referral mutuo sin exclusividad.</div>
+              <div class="tactic-example" style="font-size:11px">📌 Targets: integradores de networking (Westcon, Axentius), empresas de cableado (Belden, Panduit distribuidores)</div>
+            </div>
+          </div>
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon">📱</div>
+            <div>
+              <div class="tactic-label">Comunidad WhatsApp de ingenieros telco</div>
+              <div class="tactic-detail" style="font-size:12px">Crear (o patrocinar) un grupo de WhatsApp o canal de ingenieros telco de Colombia. Compartir novedades técnicas, oportunidades laborales, recursos. Posicionarse como la empresa referente del sector dentro de la comunidad técnica.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAID MEDIA ── -->
+  <div id="t-paid" class="tactic-panel">
+    <div class="card">
+      <div class="card-title">💰 Paid Media — 20% del Mix, Máximo Retorno</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">El paid en B2B telco no es para generar volumen sino para acelerar la visibilidad con las cuentas correctas. Cada peso invertido debe tener un target nominado.</p>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px">LINKEDIN ADS — CONFIGURACIÓN EXACTA</div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon">🎯</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Thought Leadership Ads (TL Ads)</div>
+              <div class="tactic-detail" style="font-size:12px">Amplificar los mejores posts orgánicos del equipo directivo a audiencias hipersegmentadas. Costo menor que sponsored content y genera confianza porque parece orgánico. Presupuesto: 40% del budget LinkedIn.</div>
+            </div>
+          </div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon">📋</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Lead Gen Forms (formularios nativos)</div>
+              <div class="tactic-detail" style="font-size:12px">Para distribución de whitepaper y registro a webinars. Formulario dentro de LinkedIn = conversión 3x mayor vs landing page externa. Pre-rellena datos del perfil automáticamente.</div>
+              <div class="tactic-example" style="font-size:11px">Segmentación: Cargo = CTO, Director, Gerente + Sector = Telecomunicaciones + País = Colombia</div>
+            </div>
+          </div>
+
+          <div class="tactic-row" style="padding:12px 0">
+            <div class="tactic-icon">🔄</div>
+            <div>
+              <div class="tactic-label" style="font-size:12px">Retargeting por empresa (Account Targeting)</div>
+              <div class="tactic-detail" style="font-size:12px">Subir lista de las 24 cuentas target a LinkedIn. Cualquier persona de esas empresas ve los anuncios. Presupuesto pequeño, impacto masivo en la cuenta. El CTO ve el anuncio 5 veces antes de que el comercial llame.</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">DISTRIBUCIÓN MENSUAL DEL PRESUPUESTO PAID</div>
+          <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
+            <table style="width:100%;font-size:12px;border-collapse:collapse">
+              <thead>
+                <tr style="background:var(--bg)">
+                  <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--text-secondary);font-size:11px">CANAL</th>
+                  <th style="padding:10px 14px;text-align:right;font-weight:600;color:var(--text-secondary);font-size:11px">% BUDGET</th>
+                  <th style="padding:10px 14px;text-align:right;font-weight:600;color:var(--text-secondary);font-size:11px">OBJETIVO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-top:1px solid var(--border)">
+                  <td style="padding:10px 14px">LinkedIn TL Ads</td>
+                  <td style="padding:10px 14px;text-align:right;font-weight:600;color:var(--navy)">25%</td>
+                  <td style="padding:10px 14px;text-align:right;color:var(--text-secondary)">Brand awareness</td>
+                </tr>
+                <tr style="border-top:1px solid var(--border)">
+                  <td style="padding:10px 14px">LinkedIn Lead Gen</td>
+                  <td style="padding:10px 14px;text-align:right;font-weight:600;color:var(--navy)">35%</td>
+                  <td style="padding:10px 14px;text-align:right;color:var(--text-secondary)">Leads directos</td>
+                </tr>
+                <tr style="border-top:1px solid var(--border)">
+                  <td style="padding:10px 14px">Account Retargeting</td>
+                  <td style="padding:10px 14px;text-align:right;font-weight:600;color:var(--navy)">20%</td>
+                  <td style="padding:10px 14px;text-align:right;color:var(--text-secondary)">Top of mind cuentas</td>
+                </tr>
+                <tr style="border-top:1px solid var(--border)">
+                  <td style="padding:10px 14px">Google Search Ads</td>
+                  <td style="padding:10px 14px;text-align:right;font-weight:600;color:var(--red)">15%</td>
+                  <td style="padding:10px 14px;text-align:right;color:var(--text-secondary)">Intención de búsqueda</td>
+                </tr>
+                <tr style="border-top:1px solid var(--border)">
+                  <td style="padding:10px 14px">Intent Data (Bombora)</td>
+                  <td style="padding:10px 14px;text-align:right;font-weight:600;color:var(--red)">5%</td>
+                  <td style="padding:10px 14px;text-align:right;color:var(--text-secondary)">Señales de compra</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="background:var(--red-soft);border:1px solid var(--red-mid);border-radius:8px;padding:12px;margin-top:12px">
+            <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px">GOOGLE ADS — KEYWORDS EXACTAS</div>
+            <div style="font-size:12px;color:var(--text-secondary)">Match exacto: [staffing ingenieros telecomunicaciones], [outsourcing noc colombia], [smart hands bogota], [tecnicos ftth colombia]. Excluir: "empleo", "trabajo", "curriculum". Solo búsquedas de compradores, no candidatos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EMAIL MARKETING ── -->
+  <div id="t-email" class="tactic-panel">
+    <div class="card">
+      <div class="card-title">📧 Email Marketing — Nurturing y Reactivación</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">El email sigue siendo el canal de mayor ROI en B2B cuando se hace correctamente. La clave: segmentación, relevancia y timing. No newsletters genéricas, sí secuencias de nurturing por segmento.</p>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px">SECUENCIAS DE NURTURING</div>
+
+          <div style="border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px">
+            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:8px">🔵 Secuencia post-descarga (whitepaper)</div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+              <div style="display:flex;gap:8px"><span style="color:var(--red);font-weight:700;min-width:40px">D+0</span><span>Email de entrega + tip adicional del tema</span></div>
+              <div style="display:flex;gap:8px"><span style="color:var(--text-muted);min-width:40px">D+3</span><span>Caso de éxito relacionado con el tema del whitepaper</span></div>
+              <div style="display:flex;gap:8px"><span style="color:var(--text-muted);min-width:40px">D+7</span><span>Invitación al webinar del sector</span></div>
+              <div style="display:flex;gap:8px"><span style="color:var(--text-muted);min-width:40px">D+14</span><span>Oferta de diagnóstico gratuito de 30 min</span></div>
+              <div style="display:flex;gap:8px"><span style="color:var(--text-muted);min-width:40px">D+21</span><span>Break-up: "¿Le fue útil el material?"</span></div>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:8px">🔴 Secuencia reactivación (contactos fríos >6 meses)</div>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+              <div style="display:flex;gap:8px"><span style="color:var(--red);font-weight:700;min-width:40px">Email 1</span><span>Recurso técnico nuevo sin pitch (benchmark reciente)</span></div>
+              <div style="display:flex;gap:8px"><span style="color:var(--text-muted);min-width:40px">Email 2</span><span>Cambio en el mercado relevante para ellos</span></div>
+              <div style="display:flex;gap:8px"><span style="color:var(--text-muted);min-width:40px">Email 3</span><span>Caso de éxito de empresa similar a la suya</span></div>
+              <div style="display:flex;gap:8px"><span style="color:var(--text-muted);min-width:40px">Email 4</span><span>Solicitud directa de reunión con agenda clara</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">NEWSLETTER TÉCNICA — "RED & OPERACIONES"</div>
+          <div class="card-sm" style="margin-bottom:12px">
+            <div style="font-size:13px;font-weight:500;margin-bottom:8px">Estructura de cada edición (bi-mensual)</div>
+            <div style="font-size:12px;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;gap:8px"><span style="background:var(--navy);color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;white-space:nowrap">APERTURA</span><span>Un insight técnico del sector en 3 líneas. Tono directo, sin relleno.</span></div>
+              <div style="display:flex;gap:8px"><span style="background:var(--red);color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;white-space:nowrap">CENTRAL</span><span>Un artículo técnico propio de 400-600 palabras. Problema real + solución práctica.</span></div>
+              <div style="display:flex;gap:8px"><span style="background:#5533ff;color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;white-space:nowrap">DATO</span><span>Una estadística del mercado con fuente. Compartible y memorable.</span></div>
+              <div style="display:flex;gap:8px"><span style="background:#009966;color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;white-space:nowrap">CTA</span><span>Una sola llamada a la acción. Descargar recurso O agendar reunión. Nunca ambas.</span></div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg);border-radius:10px;padding:14px">
+            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:8px;color:var(--red)">MÉTRICAS DE ÉXITO EMAIL</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div style="text-align:center;background:var(--bg-card);border-radius:8px;padding:10px;border:1px solid var(--border)">
+                <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--navy)">35%</div>
+                <div style="font-size:11px;color:var(--text-muted)">Open rate mínimo</div>
+              </div>
+              <div style="text-align:center;background:var(--bg-card);border-radius:8px;padding:10px;border:1px solid var(--border)">
+                <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--red)">4%</div>
+                <div style="font-size:11px;color:var(--text-muted)">CTR mínimo</div>
+              </div>
+              <div style="text-align:center;background:var(--bg-card);border-radius:8px;padding:10px;border:1px solid var(--border)">
+                <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--navy)">&lt;0.5%</div>
+                <div style="font-size:11px;color:var(--text-muted)">Unsubscribe máximo</div>
+              </div>
+              <div style="text-align:center;background:var(--bg-card);border-radius:8px;padding:10px;border:1px solid var(--border)">
+                <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--red)">2/mes</div>
+                <div style="font-size:11px;color:var(--text-muted)">Leads directos esperados</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;margin-bottom:6px">HERRAMIENTAS RECOMENDADAS</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="tool-chip">HubSpot</span>
+              <span class="tool-chip">Mailchimp</span>
+              <span class="tool-chip">ActiveCampaign</span>
+              <span class="tool-chip">Instantly.ai</span>
+              <span class="tool-chip">Apollo.io</span>
+              <span class="tool-chip">LinkedIn Newsletter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 6: PLAYBOOKS -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="playbooks" class="section">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">📖</div>
+    <div>
+      <div class="sec-title">Playbooks Comerciales</div>
+      <div class="sec-desc">Secuencias ABM, hooks de alto impacto y mensajes diferenciados listos para usar.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">⚡ Secuencia ABM — Cuenta Tier 1 (21 días)</div>
+    <div class="seq-step">
+      <div class="seq-num">1</div>
+      <div>
+        <div class="seq-day">Día 1 — LinkedIn</div>
+        <div class="seq-action">Seguir + comentar un post técnico reciente del contacto</div>
+        <div class="seq-hook">Sin mensaje de venta. Solo aportamos valor real al hilo. El objetivo es visibilidad genuina.</div>
+      </div>
+    </div>
+    <div class="seq-step">
+      <div class="seq-num">2</div>
+      <div>
+        <div class="seq-day">Día 3 — LinkedIn DM</div>
+        <div class="seq-action">Solicitud de conexión con nota personalizada</div>
+        <div class="seq-hook">"[Nombre], vi tu post sobre el reto de la expansión FTTH en Cali — exactamente el problema que hemos resuelto con 3 operadores este año. Me gustaría compartirte algo relevante."</div>
+      </div>
+    </div>
+    <div class="seq-step">
+      <div class="seq-num">3</div>
+      <div>
+        <div class="seq-day">Día 7 — Email</div>
+        <div class="seq-action">Enviar caso de uso relevante + insight del sector</div>
+        <div class="seq-hook">"Asunto: El problema que Claro tuvo con su rollout Medellín (y cómo lo resolvieron). Adjunto nuestro benchmark de tiempo de onboarding de ingenieros IP en telcos colombia 2024."</div>
+      </div>
+    </div>
+    <div class="seq-step">
+      <div class="seq-num">4</div>
+      <div>
+        <div class="seq-day">Día 12 — LinkedIn</div>
+        <div class="seq-action">Compartir y etiquetar (si aplica) contenido técnico de su empresa</div>
+        <div class="seq-hook">Mostrar que seguimos su trabajo. Mantener presencia sin presionar.</div>
+      </div>
+    </div>
+    <div class="seq-step">
+      <div class="seq-num">5</div>
+      <div>
+        <div class="seq-day">Día 16 — Llamada / Video</div>
+        <div class="seq-action">Solicitar 20 minutos para un diagnóstico de capacidad</div>
+        <div class="seq-hook">"No es una demo de ventas. Es una sesión de 20 min para entender sus planes de expansión Q3 y ver si tenemos fit. Sin compromiso."</div>
+      </div>
+    </div>
+    <div class="seq-step">
+      <div class="seq-num">6</div>
+      <div>
+        <div class="seq-day">Día 21 — Email de cierre</div>
+        <div class="seq-action">Break-up email + recurso de valor final</div>
+        <div class="seq-hook">"[Nombre], entiendo que el timing puede no ser el ideal. Te dejo este whitepaper de gestión de NOC para cuando lo necesiten. Estaremos aquí cuando tenga un proyecto."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🪝 Hooks de Alto Impacto por Rol</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+        <div style="padding:14px;background:var(--bg);border-radius:10px;border-left:3px solid var(--red)">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red);margin-bottom:6px">CTO / VP TECNOLOGÍA</div>
+          <div style="font-size:13px">"¿Cuántos días perdieron en su último rollout por falta de ingenieros disponibles? En promedio, las telcos pierden 18 días/proyecto. Nosotros eliminamos ese tiempo."</div>
+        </div>
+        <div style="padding:14px;background:var(--bg);border-radius:10px;border-left:3px solid var(--navy)">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--navy);margin-bottom:6px">DIRECTOR DE OPERACIONES</div>
+          <div style="font-size:13px">"¿Su NOC cubre los picos de incidentes del fin de semana con el mismo equipo del lunes? El 67% de las caídas críticas ocurren fuera del horario comercial."</div>
+        </div>
+        <div style="padding:14px;background:var(--bg);border-radius:10px;border-left:3px solid #5533ff">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#5533ff;margin-bottom:6px">GERENTE ROLLOUT</div>
+          <div style="font-size:13px">"¿Cuántos frentes de obra puede abrir simultáneamente hoy? Nosotros podemos sumar 15 técnicos certificados a su proyecto en 96 horas."</div>
+        </div>
+        <div style="padding:14px;background:var(--bg);border-radius:10px;border-left:3px solid #009966">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:#009966;margin-bottom:6px">PROCUREMENT</div>
+          <div style="font-size:13px">"Nuestro modelo de staffing reduce el TCO de personal técnico entre 22-35% versus contratación directa. Tenemos el análisis comparativo listo."</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">📬 Plantillas de Outreach por Servicio</div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div class="pill pill-red" style="margin-bottom:8px">STAFFING ESPECIALIZADO</div>
+          <div class="msg-block">
+            <div class="msg-text">Asunto: Ingenieros IP disponibles esta semana — sin proceso de contratación de su parte.<br><br>Hola [Nombre], tenemos 4 ingenieros CCNP con experiencia en Huawei NE40 disponibles para proyecto en Bogotá. ¿Vale la pena 15 min esta semana?</div>
+          </div>
+        </div>
+        <div>
+          <div class="pill pill-navy" style="margin-bottom:8px">OUTSOURCING NOC</div>
+          <div class="msg-block">
+            <div class="msg-text">Asunto: ¿Su NOC tiene cobertura real 24/7 o cobertura de papel?<br><br>Muchos centros de operaciones tienen "horario extendido" que en realidad es 8am-10pm. Operamos NOC real 24/7/365 con SLA garantizado de 15 minutos de respuesta.</div>
+          </div>
+        </div>
+        <div>
+          <div class="pill pill-green" style="margin-bottom:8px">SMART HANDS</div>
+          <div class="msg-block">
+            <div class="msg-text">Asunto: Sus manos en campo cuando las necesita — sin contratar.<br><br>Para vendors que ganan proyectos en Colombia: tenemos Smart Hands con certificación de acceso a sitios críticos disponibles en Bogotá, Medellín y Cali.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 6: CALENDARIO 90 DÍAS -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="calendario" class="section">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">📆</div>
+    <div>
+      <div class="sec-title">Calendario de Activación — 90 Días</div>
+      <div class="sec-desc">Plan de ejecución semana a semana con responsables y entregables concretos.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--red);margin-bottom:20px;letter-spacing:1px;text-transform:uppercase">Mes 1 — Fundación (Semanas 1-4)</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot active"></div>
+          <div class="tl-week">Semana 1</div>
+          <div class="tl-title">Setup de infraestructura comercial</div>
+          <ul class="tl-actions">
+            <li>Optimizar perfiles LinkedIn del equipo comercial (SSI > 70)</li>
+            <li>Configurar CRM con pipeline ABM (HubSpot / Pipedrive)</li>
+            <li>Definir 24 cuentas target con stakeholder mapping</li>
+            <li>Crear plantillas de outreach por segmento</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot active"></div>
+          <div class="tl-week">Semana 2</div>
+          <div class="tl-title">Primer contenido técnico publicado</div>
+          <ul class="tl-actions">
+            <li>Publicar artículo técnico: "3 errores en rollout FTTH Colombia"</li>
+            <li>Iniciar secuencia ABM con Top 6 cuentas Tier 1</li>
+            <li>Lanzar newsletter técnico a base de contactos existente</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 3</div>
+          <div class="tl-title">Activación de paid media</div>
+          <ul class="tl-actions">
+            <li>Lanzar campaña LinkedIn Ads segmentada por título + empresa</li>
+            <li>Configurar pixel de retargeting en sitio web</li>
+            <li>Primera ronda de outbound (50 contactos cuentas Tier 2)</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 4</div>
+          <div class="tl-title">Primera revisión y ajuste</div>
+          <ul class="tl-actions">
+            <li>Analizar tasas de apertura y respuesta outreach</li>
+            <li>Ajustar mensajes según feedback del mercado</li>
+            <li>Confirmar primeras reuniones con cuentas Tier 1</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:20px;letter-spacing:1px;text-transform:uppercase">Mes 2 — Aceleración (Semanas 5-8)</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 5</div>
+          <div class="tl-title">Webinar técnico #1</div>
+          <ul class="tl-actions">
+            <li>Realizar webinar: "Operación NOC 24/7 en telcos LATAM"</li>
+            <li>Invitar cuentas target Tier 1 y Tier 2</li>
+            <li>Generar lista de leads calificados del evento</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 6</div>
+          <div class="tl-title">Co-marketing con vendor</div>
+          <ul class="tl-actions">
+            <li>Workshop técnico conjunto con Huawei o Nokia</li>
+            <li>Publicar whitepaper técnico (5-8 páginas) como lead magnet</li>
+            <li>Activar intent data (Bombora) sobre ICP definido</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 7</div>
+          <div class="tl-title">Profundización en cuentas calientes</div>
+          <ul class="tl-actions">
+            <li>Presentaciones de propuesta a cuentas que respondieron</li>
+            <li>Preparar POC/piloto para cuenta con mayor potencial</li>
+            <li>Lanzar secuencia ABM para cuentas Tier 2 prioritarias</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 8</div>
+          <div class="tl-title">Revisión de pipeline y proyecciones</div>
+          <ul class="tl-actions">
+            <li>Revisión pipeline con CEO/equipo comercial</li>
+            <li>Identificar cuentas listas para propuesta formal</li>
+            <li>Ajustar inversión paid media según ROI parcial</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#5533ff;margin-bottom:20px;letter-spacing:1px;text-transform:uppercase">Mes 3 — Cosecha (Semanas 9-12)</div>
+    <div class="grid-2">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 9</div>
+          <div class="tl-title">Networking ejecutivo</div>
+          <ul class="tl-actions">
+            <li>Evento privado (cena o desayuno ejecutivo) con top 8 contactos</li>
+            <li>Presentación breve: estado del mercado de talento técnico telco</li>
+            <li>Segunda ola de outreach outbound (100 contactos Tier 2 y 3)</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 10</div>
+          <div class="tl-title">Webinar técnico #2</div>
+          <ul class="tl-actions">
+            <li>"Staffing vs outsourcing en expansión de red: análisis de TCO"</li>
+            <li>Panel con cliente existente como caso de éxito</li>
+            <li>Activar retargeting agresivo post-evento</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 11</div>
+          <div class="tl-title">Cierre de primeras oportunidades</div>
+          <ul class="tl-actions">
+            <li>Negociación de contratos con cuentas calientes</li>
+            <li>Generar casos de éxito del piloto inicial</li>
+            <li>Publicar benchmark actualizado del sector como PR</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-week">Semana 12</div>
+          <div class="tl-title">Balance y plan Q2</div>
+          <ul class="tl-actions">
+            <li>Revisión completa de KPIs vs objetivos</li>
+            <li>Identificar los 3 mejores canales para escalar</li>
+            <li>Diseñar plan de expansión a cuentas Tier 2 para Q2</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 7: KPIs -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="kpis" class="section">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">📊</div>
+    <div>
+      <div class="sec-title">KPIs y Modelo de Medición</div>
+      <div class="sec-desc">Funnel de conversión, métricas clave y SLAs de marketing-ventas.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🔽 Funnel de Conversión</div>
+    <div class="funnel-wrap" style="margin-top:16px">
+      <div class="funnel-stage f-mql" style="width:100%">
+        <div class="f-label">MQL</div>
+        <div class="f-kpi">Lead que consume contenido técnico + responde outreach</div>
+        <div class="f-rate">180</div>
+      </div>
+      <div class="funnel-stage f-sql" style="width:78%;margin:0 auto">
+        <div class="f-label">SQL</div>
+        <div class="f-kpi">Reunión agendada, presupuesto identificado, necesidad real</div>
+        <div class="f-rate">54</div>
+      </div>
+      <div class="funnel-stage f-opp" style="width:55%;margin:0 auto">
+        <div class="f-label">OPP</div>
+        <div class="f-kpi">Propuesta presentada, proceso activo de evaluación</div>
+        <div class="f-rate">27</div>
+      </div>
+      <div class="funnel-stage f-deal" style="width:32%;margin:0 auto">
+        <div class="f-label">DEAL</div>
+        <div class="f-kpi">Contrato firmado, primer proyecto iniciado</div>
+        <div class="f-rate">12</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:8px">
+        <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--navy)">30%</div>
+        <div style="font-size:12px;color:var(--text-muted)">MQL → SQL</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:8px">
+        <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--navy)">50%</div>
+        <div style="font-size:12px;color:var(--text-muted)">SQL → Oportunidad</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:8px">
+        <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--red)">44%</div>
+        <div style="font-size:12px;color:var(--text-muted)">Oportunidad → Deal</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="kpi-card">
+      <div class="kpi-value">72h</div>
+      <div class="kpi-label">SLA Marketing → Ventas</div>
+      <div class="kpi-desc">Tiempo máximo para que ventas contacte un MQL calificado</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value red">&lt;35%</div>
+      <div class="kpi-label">CAC objetivo</div>
+      <div class="kpi-desc">Costo de adquisición como % del valor del primer contrato</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">45d</div>
+      <div class="kpi-label">Ciclo de venta objetivo</div>
+      <div class="kpi-desc">MQL a deal para cuentas Tier 1 con necesidad activa</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value red">3.5x</div>
+      <div class="kpi-label">Pipeline / Revenue ratio</div>
+      <div class="kpi-desc">Pipeline activo vs revenue mensual target</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📋 KPIs Orgánicos Semanales</div>
+      <table style="width:100%;font-size:13px;border-collapse:collapse">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border)">
+            <th style="text-align:left;padding:8px 0;color:var(--text-muted);font-weight:500;font-size:11px">MÉTRICA</th>
+            <th style="text-align:right;padding:8px 0;color:var(--text-muted);font-weight:500;font-size:11px">TARGET</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">LinkedIn SSI score del equipo</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--navy)">>70</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">Posts publicados / semana</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--navy)">3</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">Outreach saliente / semana</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--navy)">30-50</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">Tasa de respuesta outreach</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--navy)">>15%</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">Reuniones agendadas / semana</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--navy)">3-5</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 0">Newsletter open rate</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--navy)">>35%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">💰 KPIs Paid Media</div>
+      <table style="width:100%;font-size:13px;border-collapse:collapse">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border)">
+            <th style="text-align:left;padding:8px 0;color:var(--text-muted);font-weight:500;font-size:11px">MÉTRICA</th>
+            <th style="text-align:right;padding:8px 0;color:var(--text-muted);font-weight:500;font-size:11px">TARGET</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">CTR LinkedIn Ads</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--red)">>0.6%</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">CPL (costo por lead)</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--red)">&lt;$80 USD</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">Leads del paid / mes</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--red)">8-15</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">ROAS proyectado</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--red)">8-12x</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:8px 0">Retargeting conversion rate</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--red)">>3%</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 0">Intent data match rate</td>
+            <td style="text-align:right;font-family:'Syne',sans-serif;font-weight:700;color:var(--red)">>25%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- SECCIÓN 8: QUICK WINS -->
+<!-- ─────────────────────────────────────────────────── -->
+<div id="quickwins" class="section">
+<div class="main">
+
+  <div class="sec-header">
+    <div class="sec-icon">⚡</div>
+    <div>
+      <div class="sec-title">Quick Wins vs. Iniciativas de Mediano Plazo</div>
+      <div class="sec-desc">Priorización táctica: qué hacer primero y qué construir con paciencia estratégica.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#007744;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+        <span style="background:#00aa6620;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px">⚡</span>
+        Quick Wins — Semanas 1-4
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-qw">QW</div>
+        <div>
+          <div class="qw-title">Reactivar base de contactos existente</div>
+          <div class="qw-detail">Email a todos los contactos previos con contenido técnico de valor. Costo: $0. Impacto: reuniones en &lt;2 semanas.</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-qw">QW</div>
+        <div>
+          <div class="qw-title">LinkedIn outreach a 50 targets calificados</div>
+          <div class="qw-detail">Perfil optimizado + mensaje personalizado de entrada + compartir un insight técnico relevante. 3-5 reuniones garantizadas en 10 días.</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-qw">QW</div>
+        <div>
+          <div class="qw-title">Primer post técnico viral en LinkedIn</div>
+          <div class="qw-detail">Tema: "Lo que nadie te dice sobre contratar ingenieros FTTH en Colombia." Formato: carrusel 8 slides. Objetivo: 500+ impresiones orgánicas.</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-qw">QW</div>
+        <div>
+          <div class="qw-title">Pedir referidos a clientes actuales</div>
+          <div class="qw-detail">Un email bien escrito a los 5 mejores clientes actuales pidiendo 1-2 contactos del sector. Conversión esperada: 60% de referidos en reunión.</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-qw">QW</div>
+        <div>
+          <div class="qw-title">Homologación acelerada como proveedor</div>
+          <div class="qw-detail">Iniciar proceso en Claro y Tigo en paralelo. El proceso toma 4-8 semanas, iniciar ya es el quick win.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:8px">
+        <span style="background:#FF005520;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px">🏗️</span>
+        Mediano Plazo — Meses 2-6
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-mt">M/P</div>
+        <div>
+          <div class="qw-title">Blog técnico con SEO especializado</div>
+          <div class="qw-detail">8-12 artículos técnicos que posicionen en búsquedas de "staffing ingenieros telco Colombia", "NOC outsourcing", "FTTH rollout". Tráfico orgánico en 3-6 meses.</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-mt">M/P</div>
+        <div>
+          <div class="qw-title">Programa de webinars técnicos trimestral</div>
+          <div class="qw-detail">Serie de 4 webinars/año con speakers del sector. Construye autoridad, genera base de datos y reactiva cuentas dormidas de forma recurrente.</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-mt">M/P</div>
+        <div>
+          <div class="qw-title">Co-marketing formal con vendor</div>
+          <div class="qw-detail">Alianza comercial documentada con Huawei o Nokia para co-generar leads y participar como delivery partner en sus propuestas a clientes telco.</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-mt">M/P</div>
+        <div>
+          <div class="qw-title">Case studies publicados (3 mínimo)</div>
+          <div class="qw-detail">Documentar ROI real de clientes existentes. El caso bien escrito es el mejor cierre para nuevas cuentas similares. Cada caso = 2-3 reuniones nuevas.</div>
+        </div>
+      </div>
+      <div class="qw-item">
+        <div class="qw-badge qw-mt">M/P</div>
+        <div>
+          <div class="qw-title">Benchmark anual del sector</div>
+          <div class="qw-detail">Reporte original: "Estado del talento técnico en telcos Colombia 2025." Lead magnet premium que genera 50-100 contactos calificados en su lanzamiento.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border:2px solid var(--navy)">
+    <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:12px;color:var(--navy)">🏆 Diferenciación Competitiva: El Mensaje Central</div>
+    <div style="background:var(--navy);border-radius:12px;padding:24px;margin-bottom:16px">
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;text-align:center;line-height:1.3">"No somos una empresa de reclutamiento.<br>Somos su área de operaciones de red<br>cuando la necesitan —<span style="color:var(--red)"> sin la carga fija</span>."</div>
+    </div>
+    <div class="grid-3">
+      <div style="text-align:center;padding:12px">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px">VS COMPETIDORES TRADICIONALES</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Ellos envían CVs. Nosotros enviamos ingenieros listos para operar el día 1.</div>
+      </div>
+      <div style="text-align:center;padding:12px;border-left:1px solid var(--border);border-right:1px solid var(--border)">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px">VS CONTRATACIÓN DIRECTA</div>
+        <div style="font-size:12px;color:var(--text-secondary)">60-90 días de reclutamiento vs 72 horas de activación. TCO 22-35% menor.</div>
+      </div>
+      <div style="text-align:center;padding:12px">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#5533ff;margin-bottom:4px">VS OUTSOURCING GENÉRICO</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Especialistas en telco e infraestructura, no generalistas de servicios IT.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <p>Estrategia Lead Generation ABM + Growth Marketing — Servicios de Infraestructura Telco · Confidencial</p>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showTactic(id) {
+  document.querySelectorAll('.tactic-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tact-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
